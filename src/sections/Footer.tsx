@@ -128,10 +128,6 @@ export function Footer() {
             © {year} {profile.name}. {t.footer.rights}
           </span>
           <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>{t.footer.built}</span>
-            <a href="https://github.com/NITHINKR06" target="_blank" rel="noreferrer" className="link-underline transition-colors hover:text-ink">
-              Original design &amp; code by Nithin K R — https://github.com/NITHINKR06
-            </a>
             <a href={legalHref("imprint", locale)} data-cursor className="link-underline transition-colors hover:text-ink">
               {t.footer.imprint}
             </a>
