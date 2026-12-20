@@ -1,218 +1,340 @@
-/**
- * ============================================================
- *  CONTENT â€” edit everything here.
- *  Each field that differs per language is { en, de }.
- *  Swap in your real name, projects, links and you're done.
- * ============================================================
- */
-
 export const profile = {
   name: "Mandeep Kumar",
   brand: "MANDEEP",
-  role: { en: "AI/ML Engineer", de: "AI/ML Engineer" },
+  navbarBrand: "WORKLOG",
+  monogram: "MK",
+  role: { en: "AI Engineer", hi: "AI Engineer" },
   email: "mk6207114453@gmail.com",
-  /** Shown on the 3D business card and in the shared contact card. Empty â†’ hidden. */
   phone: "",
   website: "https://mandeepkumar.xyz",
-  location: { en: "Bhilai, India", de: "Bhilai, Indien" },
+  location: { en: "Bhilai, Chhattisgarh, India", hi: "भिलाई, छत्तीसगढ़, भारत" },
   timezone: "Asia/Kolkata",
-  available: { en: "Open to Opportunities", de: "Offen für neue Möglichkeiten" },
+  available: {
+    en: "Open to internships and full-time opportunities aligned with 2027 graduation",
+    hi: "2027 में स्नातक के अनुरूप इंटर्नशिप और पूर्णकालिक अवसरों के लिए उपलब्ध",
+  },
   socials: [
     { label: "GitHub", href: "https://github.com/mandeep6207" },
     { label: "LinkedIn", href: "https://linkedin.com/in/mandeep-kumar07" },
   ],
 };
 
+export type Localized = { en: string; hi: string };
 export type Project = {
   id: string;
   index: string;
   title: string;
   status: "live" | "inProgress" | "source";
-  category: { en: string; de: string };
-  description: { en: string; de: string };
+  category: Localized;
+  description: Localized;
   tags: string[];
   accent: string;
   url: string;
-  /** Website screenshot in /public/projects/. Empty string â†’ gradient fallback. */
   image: string;
 };
 
 export const projects: Project[] = [
-  { id:"scigraph", index:"01", title:"SciGraph", status:"source", category:{en:"Multimodal RAG & Knowledge Graphs",de:"Multimodales RAG & Wissensgraphen"}, description:{en:"An AI research platform that analyzes scientific papers, builds knowledge graphs and generates source-grounded answers using multimodal retrieval and AI agents.",de:"Eine KI-Forschungsplattform, die wissenschaftliche Arbeiten analysiert, Wissensgraphen erstellt und mithilfe multimodaler Suche und KI-Agenten quellenbasierte Antworten erzeugt."}, tags:["Python","FastAPI","LangGraph","RAG"], accent:"#ccff00", url:"https://github.com/mandeep6207/SciGraph-Multimodal-RAG-Knowledge-Graph", image:"/projects/scigraph.webp" },
-  { id:"swasthai", index:"02", title:"SwasthAI", status:"source", category:{en:"Healthcare & Voice AI",de:"Gesundheitswesen & Voice AI"}, description:{en:"A multilingual healthcare assistant that retrieves information from curated documents and supports voice interaction, urgency assessment and human review workflows.",de:"Ein mehrsprachiger Gesundheitsassistent, der kurierte Dokumente durchsucht und Sprachinteraktion, Dringlichkeitsprüfung und menschliche Prüfprozesse unterstützt."}, tags:["Gemini","ChromaDB","FastAPI","Twilio"], accent:"#00e0c6", url:"https://github.com/mandeep6207/SwasthAI-Multilingual-AI-Healthcare-Assistant-using-RAG", image:"/projects/swasthai.webp" },
-  { id:"roadguardian", index:"03", title:"RoadGuardian AI", status:"source", category:{en:"Computer Vision & Infrastructure",de:"Computer Vision & Infrastruktur"}, description:{en:"An AI-powered road monitoring platform designed to detect potholes, classify road damage and coordinate infrastructure maintenance through digital reporting workflows.",de:"Eine KI-gestützte Straßenüberwachungsplattform zur Erkennung von Schlaglöchern, Klassifizierung von Straßenschäden und Koordination von Wartungsarbeiten."}, tags:["Computer Vision","Object Detection","AI"], accent:"#f5a00f", url:"https://github.com/mandeep6207/Autonomous-Pothole-Detection-And-National-Road-Intelligence-Platform", image:"/projects/roadguardian.webp" },
-  { id:"sahayaknet", index:"04", title:"SAHAYAKNET", status:"source", category:{en:"Disaster & Emergency Intelligence",de:"Katastrophen- & Einsatzinformation"}, description:{en:"A disaster intelligence ecosystem that brings together emergency reports, visual incident detection and responder coordination across multiple communication channels.",de:"Ein Katastrophen-Informationsökosystem, das Einsatzberichte, visuelle Vorfallserkennung und Koordination über mehrere Kommunikationskanäle verbindet."}, tags:["Vision AI","Emergency Response","IVR"], accent:"#ff5d8f", url:"https://github.com/mandeep6207/SAHAYAKNET-Unified-Disaster-Intelligence-Emergency-Response-Ecosystem", image:"/projects/sahayaknet.webp" },
-  { id:"nagarikai", index:"05", title:"NagarikAI", status:"source", category:{en:"Multimodal AI & Governance",de:"Multimodale KI & Verwaltung"}, description:{en:"A public-service intelligence prototype designed to simplify citizen interactions, improve digital service access and support AI-assisted government workflows.",de:"Ein KI-Prototyp für öffentliche Dienste, der Bürgerinteraktionen vereinfacht, digitalen Zugang verbessert und Verwaltung mit KI unterstützt."}, tags:["Multimodal AI","Governance","Automation"], accent:"#7da5df", url:"https://github.com/mandeep6207/NagarikAI-Multimodal-Governance-Intelligence-Engine-Prototype-for-Smart-Public-Service-Delivery", image:"/projects/nagarikai.webp" },
-  { id:"truthlens", index:"06", title:"TruthLens AI", status:"source", category:{en:"NLP & Text Classification",de:"NLP & Textklassifikation"}, description:{en:"A machine learning system that analyzes review language and identifies potentially fake or manipulative content using text processing and TF-IDF features.",de:"Ein ML-System, das Rezensionstexte analysiert und potenziell gefälschte oder manipulativ wirkende Inhalte mithilfe von Textverarbeitung und TF-IDF erkennt."}, tags:["Python","NLP","TF-IDF","Machine Learning"], accent:"#ffdc4a", url:"https://github.com/mandeep6207/TruthLens-AI-Fake-Review-Manipulative-Content-Detection-System", image:"/projects/truthlens.webp" },
-  { id:"lexcounsel", index:"07", title:"LexCounsel AI", status:"source", category:{en:"Generative AI & Legal Technology",de:"Generative KI & Rechtstechnologie"}, description:{en:"An AI-assisted legal information platform that simplifies case analysis, legal information discovery and structured document generation.",de:"Eine KI-gestützte Plattform für Recht, die Fallanalyse, Rechtsinformation und strukturierte Dokumentenerstellung vereinfacht."}, tags:["Generative AI","NLP","Legal Tech"], accent:"#6865ff", url:"https://github.com/mandeep6207/Lexcounsel-AI-Legal-Intelligence", image:"/projects/lexcounsel.webp" },
-  { id:"airquality", index:"08", title:"Air Quality Analytics", status:"source", category:{en:"Data Science & Forecasting",de:"Data Science & Prognosen"}, description:{en:"An environmental analytics project exploring air pollution across Indian cities to forecast AQI, classify air quality and identify important pollution drivers.",de:"Ein Umweltanalyseprojekt zur Erkundung von Luftverschmutzung in indischen Städten, das AQI vorhersagt, Luftqualität klassifiziert und Einflussfaktoren bestimmt."}, tags:["Python","Pandas","Machine Learning"], accent:"#d4a94c", url:"https://github.com/mandeep6207/Air-Quality-Forecasting-And-Pollution-Analytics", image:"/projects/airquality.webp" },
-  { id:"supplychain", index:"09", title:"Smart Supply Chain", status:"source", category:{en:"Predictive Analytics & Logistics",de:"Predictive Analytics & Logistik"}, description:{en:"A logistics intelligence platform designed to analyze transit information, identify potential disruptions and support supply chain monitoring.",de:"Eine Logistikplattform zur Analyse von Transportdaten, Erkennung möglicher Störungen und Unterstützung der Lieferkettenüberwachung."}, tags:["Analytics","Logistics","Prediction"], accent:"#22c55e", url:"https://github.com/mandeep6207/GS_Smart_Supply_Chains_PS-3", image:"/projects/supplychain.webp" },
-  { id:"typingdna", index:"10", title:"TypingDNA Analytics", status:"source", category:{en:"Behavioral Machine Learning",de:"Verhaltensbezogenes Machine Learning"}, description:{en:"A behavioral analytics system that extracts typing patterns and applies machine learning to classify typing styles through interactive visual insights.",de:"Ein Verhaltensanalysesystem, das Tippmuster extrahiert und Machine Learning nutzt, um Typing-Styles in interaktiven Visualisierungen zu klassifizieren."}, tags:["Python","Feature Engineering","ML"], accent:"#8b5cf6", url:"https://github.com/mandeep6207/Typingdna-Analytics", image:"/projects/typingdna.webp" },
-  { id:"timeseries", index:"11", title:"Smart Time Series", status:"source", category:{en:"Machine Learning & Forecasting",de:"Machine Learning & Prognosen"}, description:{en:"A machine learning pipeline that generates realistic time series data, explores temporal patterns and predicts future trends through forecasting experiments.",de:"Eine ML-Pipeline, die realistische Zeitreihendaten erzeugt, zeitliche Muster untersucht und Zukunftstrends durch Prognoseexperimente vorhersagt."}, tags:["Python","Time Series","Forecasting"], accent:"#ccff00", url:"https://github.com/mandeep6207/Smart-TimeSeries-Simulator", image:"/projects/timeseries.webp" },
-  { id:"musicmood", index:"12", title:"Music Mood AI", status:"source", category:{en:"Audio Analytics & Classification",de:"Audioanalyse & Klassifikation"}, description:{en:"A data science project that analyzes music audio features to classify moods and genres using feature engineering, machine learning and explainable model evaluation.",de:"Ein Data-Science-Projekt, das Musikmerkmale analysiert, um Stimmungen und Genres mit Feature Engineering, ML und erklärbarer Modellbewertung zu klassifizieren."}, tags:["Python","Audio Analytics","Classification"], accent:"#00e0c6", url:"https://github.com/mandeep6207/Music-Mood-Classification-From-Audio-Features", image:"/projects/musicmood.webp" },
+  {
+    id: "scigraph",
+    index: "01",
+    title: "SciGraph",
+    status: "source",
+    category: { en: "Agentic AI & Multimodal RAG", hi: "Agentic AI और Multimodal RAG" },
+    description: {
+      en: "A scientific intelligence workspace that ingests research documents, combines vector retrieval with LightRAG knowledge graphs and generates evidence-grounded answers.",
+      hi: "एक वैज्ञानिक इंटेलिजेंस वर्कस्पेस जो शोध दस्तावेज़ों को प्रोसेस करता है, vector retrieval को LightRAG knowledge graphs से जोड़ता है और स्रोत-आधारित उत्तर देता है।",
+    },
+    tags: ["Python", "FastAPI", "LightRAG", "NetworkX", "Ollama"],
+    accent: "#ccff00",
+    url: "https://github.com/mandeep6207/SciGraph-Multimodal-RAG-Knowledge-Graph",
+    image: "/projects/scigraph.webp",
+  },
+  {
+    id: "swasthai",
+    index: "02",
+    title: "SwasthAI",
+    status: "source",
+    category: { en: "Healthcare AI & Voice Intelligence", hi: "Healthcare AI और Voice Intelligence" },
+    description: {
+      en: "A multilingual healthcare access platform combining Gemini, document retrieval, urgency triage, facility discovery and Twilio voice workflows, with human escalation support.",
+      hi: "एक बहुभाषी healthcare platform जो Gemini, document retrieval, urgency triage, facility discovery और Twilio voice workflows को human escalation के साथ जोड़ता है।",
+    },
+    tags: ["Gemini API", "ChromaDB", "FastAPI", "Twilio", "Next.js"],
+    accent: "#00e0c6",
+    url: "https://github.com/mandeep6207/SwasthAI-Multilingual-AI-Healthcare-Assistant-using-RAG",
+    image: "/projects/swasthai.webp",
+  },
+  {
+    id: "roadguardian",
+    index: "03",
+    title: "RoadGuardian AI",
+    status: "source",
+    category: { en: "Computer Vision & Smart Infrastructure", hi: "Computer Vision और Smart Infrastructure" },
+    description: {
+      en: "A road monitoring prototype presented at E-Summit 2026, combining YOLOv8 road-damage detection concepts with geospatial reporting, repair workflows and a simulated transparency layer.",
+      hi: "E-Summit 2026 में प्रस्तुत road monitoring prototype, जो YOLOv8 damage-detection concepts को geospatial reporting, repair workflows और simulated transparency layer से जोड़ता है।",
+    },
+    tags: ["YOLOv8", "PyTorch", "OpenCV", "FastAPI", "Leaflet"],
+    accent: "#f5a00f",
+    url: "https://github.com/mandeep6207/Autonomous-Pothole-Detection-And-National-Road-Intelligence-Platform",
+    image: "/projects/roadguardian.webp",
+  },
+  {
+    id: "sahayaknet",
+    index: "04",
+    title: "SAHAYAKNET",
+    status: "source",
+    category: { en: "Multimodal Disaster Intelligence", hi: "Multimodal Disaster Intelligence" },
+    description: {
+      en: "A disaster coordination prototype with citizen requests, volunteer operations, location-aware workflows, multi-channel intake and AI-assisted response prioritization.",
+      hi: "आपदा समन्वय prototype जिसमें citizen requests, volunteer operations, location-aware workflows, multi-channel intake और AI-assisted response prioritization शामिल हैं।",
+    },
+    tags: ["Next.js", "FastAPI", "Python", "TypeScript", "YOLOv8"],
+    accent: "#ff5d8f",
+    url: "https://github.com/mandeep6207/SAHAYAKNET-Unified-Disaster-Intelligence-Emergency-Response-Ecosystem",
+    image: "/projects/sahayaknet.webp",
+  },
+  {
+    id: "truthlens",
+    index: "05",
+    title: "TruthLens AI",
+    status: "source",
+    category: { en: "NLP & Machine Learning", hi: "NLP और Machine Learning" },
+    description: {
+      en: "An end-to-end review authenticity pipeline using text normalization, behavioral features, TF-IDF vectorization and classifier comparison for potentially manipulative content.",
+      hi: "Review authenticity pipeline जो text normalization, behavioral features, TF-IDF vectorization और classifier comparison से संभावित manipulative content का विश्लेषण करता है।",
+    },
+    tags: ["Python", "NLP", "TF-IDF", "Logistic Regression", "Random Forest"],
+    accent: "#ffdc4a",
+    url: "https://github.com/mandeep6207/TruthLens-AI-Fake-Review-Manipulative-Content-Detection-System",
+    image: "/projects/truthlens.webp",
+  },
+  {
+    id: "airquality",
+    index: "06",
+    title: "Air Quality Analytics",
+    status: "source",
+    category: { en: "Predictive Analytics & Data Science", hi: "Predictive Analytics और Data Science" },
+    description: {
+      en: "An end-to-end data science project exploring pollution patterns across Indian cities, predicting AQI and classifying pollution severity with machine learning.",
+      hi: "भारतीय शहरों में प्रदूषण पैटर्न का विश्लेषण करने, AQI का अनुमान लगाने और machine learning से प्रदूषण स्तर वर्गीकृत करने वाला end-to-end data science project।",
+    },
+    tags: ["Python", "Pandas", "Scikit-learn", "Random Forest", "Forecasting"],
+    accent: "#7da5df",
+    url: "https://github.com/mandeep6207/Air-Quality-Forecasting-And-Pollution-Analytics",
+    image: "/projects/airquality.webp",
+  },
 ];
 
 export const services = [
   {
     num: "01",
-    title: { en: "Machine Learning", de: "Machine Learning" },
+    title: { en: "Generative & Agentic AI", hi: "Generative और Agentic AI" },
     body: {
-      en: "I develop predictive models using classification, regression and ensemble learning, with a focus on feature engineering, reliable validation and model evaluation.",
-      de: "Ich entwickle Vorhersagemodelle mit Klassifikation, Regression und Ensemble-Methoden mit Fokus auf Feature Engineering, verlässliche Validierung und Modellbewertung.",
+      en: "I build AI assistants, multi-agent workflows and document intelligence systems using language models, retrieval pipelines and knowledge graphs.",
+      hi: "मैं language models, retrieval pipelines और knowledge graphs से AI assistants, multi-agent workflows और document intelligence systems बनाता हूँ।",
     },
-    skills: ["Python", "Scikit-learn", "XGBoost", "CatBoost", "LightGBM"],
+    skills: ["LLMs", "RAG", "LangGraph", "AI Agents", "Embeddings", "ChromaDB", "Knowledge Graphs", "Multimodal AI"],
   },
   {
     num: "02",
-    title: { en: "Generative AI", de: "Generative KI" },
+    title: { en: "Machine Learning", hi: "Machine Learning" },
     body: {
-      en: "I build AI assistants and document intelligence systems using large language models, multimodal retrieval, knowledge graphs and coordinated AI agents.",
-      de: "Ich entwickle KI-Assistenten und Dokumentenintelligenz mit Large Language Models, multimodalem Retrieval, Wissensgraphen und koordinierten KI-Agenten.",
+      en: "I develop predictive models using feature engineering, ensemble learning and reliable evaluation methods, from data preprocessing to model selection.",
+      hi: "मैं data preprocessing से model selection तक feature engineering, ensemble learning और भरोसेमंद evaluation methods से predictive models विकसित करता हूँ।",
     },
-    skills: ["LLMs", "RAG", "LangGraph", "Embeddings", "ChromaDB"],
+    skills: ["Python", "Scikit-learn", "XGBoost", "LightGBM", "CatBoost", "Feature Engineering", "Model Evaluation", "Cross-validation"],
   },
   {
     num: "03",
-    title: { en: "Deep Learning & Vision", de: "Deep Learning & Vision" },
+    title: { en: "Deep Learning & Vision", hi: "Deep Learning और Vision" },
     body: {
-      en: "I work with neural networks, computer vision and biomedical signals to develop image analysis, object detection and intelligent prediction systems.",
-      de: "Ich arbeite mit neuronalen Netzen, Computer Vision und biomedizinischen Signalen, um Bildanalyse, Objektdetektion und intelligente Vorhersagesysteme zu entwickeln.",
+      en: "I work with neural networks, computer vision and signal-processing techniques to build intelligent classification, detection and prediction applications.",
+      hi: "मैं neural networks, computer vision और signal processing से classification, detection और prediction applications बनाता हूँ।",
     },
-    skills: ["PyTorch", "TensorFlow", "Keras", "OpenCV", "YOLOv8"],
+    skills: ["PyTorch", "TensorFlow", "Keras", "OpenCV", "YOLOv8", "CNN", "Autoencoders", "Signal Processing"],
   },
   {
     num: "04",
-    title: { en: "Data Science & Engineering", de: "Data Science & Engineering" },
+    title: { en: "Data & AI Engineering", hi: "Data और AI Engineering" },
     body: {
-      en: "I analyze complex datasets, create visual insights and connect machine learning models with applications through APIs, databases and deployment workflows.",
-      de: "Ich analysiere komplexe Datensätze, erstelle Visualisierungen und verbinde ML-Modelle über APIs, Datenbanken und Deployment-Workflows mit Anwendungen.",
+      en: "I connect machine learning models with real applications through APIs, databases, data analysis and deployment workflows.",
+      hi: "मैं APIs, databases, data analysis और deployment workflows के माध्यम से machine learning models को वास्तविक applications से जोड़ता हूँ।",
     },
-    skills: ["SQL", "Pandas", "Power BI", "FastAPI", "Docker"],
+    skills: ["FastAPI", "SQL", "Pandas", "PostgreSQL", "Supabase", "Docker", "Git", "Power BI"],
   },
 ];
 
 export const processSteps = [
   {
     num: "01",
-    title: { en: "R&D Intern â€” IIIT Naya Raipur", de: "F&E-Praktikant â€” IIIT Naya Raipur" },
-    body: {
-      en: "Jun–Aug 2026. Worked on smartphone PPG processing, non-invasive biomarker estimation and Quantum Machine Learning under Dr. Anurag Singh, implementing models and evaluating experimental performance.",
-      de: "Jun–Aug 2026. Arbeitete unter Dr. Anurag Singh an Smartphone-PPG-Verarbeitung, nicht-invasiver Biomarker-Schätzung und Quantum Machine Learning sowie an der Modellimplementierung und experimentellen Auswertung.",
+    title: { en: "Research & Development Intern", hi: "Research & Development Intern" },
+    organization: "International Institute of Information Technology, Naya Raipur",
+    duration: "09 June 2026 – 11 August 2026",
+    summary: {
+      en: "Developed machine learning pipelines for smartphone-based biomedical signal analysis and non-invasive blood pressure and glucose estimation.",
+      hi: "Smartphone-based biomedical signal analysis और non-invasive blood pressure तथा glucose estimation के लिए machine learning pipelines विकसित कीं।",
     },
+    details: {
+      en: "Outreach Internship Program · Mentor: Dr. Anurag Singh, Associate Professor. Implemented PPG signal preprocessing, filtering, detrending and feature extraction; developed regression pipelines with CatBoost, LightGBM, Extra Trees and Ridge ensembles; evaluated generalization using subject-disjoint Leave-One-Subject-Out validation; reviewed AAMI, BHS, Clarke Error Grid and MARD evaluation frameworks; contributed to experimentation, diagnostics and research documentation. Quantum Machine Learning was a secondary experimental area.",
+      hi: "Outreach Internship Program · Mentor: Dr. Anurag Singh, Associate Professor. PPG preprocessing, filtering, detrending और feature extraction लागू किए; CatBoost, LightGBM, Extra Trees और Ridge ensembles के regression pipelines विकसित किए; subject-disjoint Leave-One-Subject-Out validation से generalization जाँचा; AAMI, BHS, Clarke Error Grid और MARD evaluation frameworks की समीक्षा की; experiments और research documentation में योगदान दिया। Quantum Machine Learning एक secondary experimental area था।",
+    },
+    skills: ["Python", "Scikit-learn", "SciPy", "LightGBM", "CatBoost", "Signal Processing"],
   },
   {
     num: "02",
-    title: { en: "Lead Organizer â€” GDG on Campus", de: "Lead Organizer â€” GDG on Campus" },
-    body: {
-      en: "2026–2027. Selected as Lead Organizer at RCET to support developer community growth, technical learning initiatives, hackathons and student engagement.",
-      de: "2026–2027. Als Lead Organizer am RCET ausgewählt, um Entwickler-Community, technische Lernangebote, Hackathons und Studierendenengagement zu unterstützen.",
+    title: { en: "Lead Organizer", hi: "Lead Organizer" },
+    organization: "Google Developer Groups on Campus, RCET",
+    duration: "2026–2027",
+    summary: {
+      en: "Leading developer community initiatives, technical learning programs and collaborative events at RCET.",
+      hi: "RCET में developer community initiatives, technical learning programs और collaborative events का नेतृत्व।",
     },
+    details: {
+      en: "Selected for the 2026–2027 campus cohort. Coordinate technical teams and developer initiatives, support hackathons and hands-on workshops, encourage collaborative development, and provide participant mentoring. This is campus community leadership, not employment at Google.",
+      hi: "2026–2027 campus cohort के लिए चयनित। Technical teams और developer initiatives का समन्वय, hackathons और hands-on workshops में सहयोग, collaborative development को बढ़ावा तथा participant mentoring। यह campus community leadership है, Google में employment नहीं।",
+    },
+    skills: ["Community Leadership", "Technical Events", "Mentoring"],
   },
   {
     num: "03",
-    title: { en: "Technical Lead â€” GDG on Campus", de: "Technical Lead â€” GDG on Campus" },
-    body: {
-      en: "2025–2026. Led AI/ML and Data Science workshops reaching 800+ student developers and mentored students through technical projects, code reviews and hands-on learning.",
-      de: "2025–2026. Leitete AI/ML- und Data-Science-Workshops für über 800 Studierende und betreute Projekte, Code Reviews und praktische Lernaktivitäten.",
+    title: { en: "Technical Lead", hi: "Technical Lead" },
+    organization: "Google Developer Groups on Campus, RCET",
+    duration: "2025–2026",
+    summary: {
+      en: "Led AI/ML and Data Science workshops reaching more than 800 student developers.",
+      hi: "800 से अधिक student developers तक पहुँचे AI/ML और Data Science workshops का नेतृत्व किया।",
     },
+    details: {
+      en: "Conducted technical workshops and learning sessions, mentored students on AI/ML projects, supported code reviews and project development, and guided students on AI tools and implementation.",
+      hi: "Technical workshops और learning sessions आयोजित किए, AI/ML projects पर students को mentor किया, code reviews और project development में सहयोग दिया तथा AI tools और implementation पर मार्गदर्शन किया।",
+    },
+    skills: ["AI/ML Workshops", "Data Science", "Code Review", "Mentoring"],
   },
   {
     num: "04",
-    title: { en: "Student Mentor â€” IIIT Naya Raipur", de: "Studentischer Mentor â€” IIIT Naya Raipur" },
-    body: {
-      en: "Jul–Aug 2026. Conducted technical classes and guided students through machine learning concepts, hands-on activities and practical problem solving.",
-      de: "Jul–Aug 2026. Leitete technische Kurse und begleitete Studierende bei Machine-Learning-Konzepten, praktischen Übungen und Problemlösung.",
+    title: { en: "Student Mentor", hi: "Student Mentor" },
+    organization: "IIIT Naya Raipur",
+    duration: "July 2026 – August 2026",
+    summary: {
+      en: "Guided students through practical machine learning concepts and hands-on technical learning activities.",
+      hi: "Practical machine learning concepts और hands-on technical learning activities में students का मार्गदर्शन किया।",
     },
+    details: {
+      en: "Conducted technical classes, supported programming exercises, explained AI and machine learning fundamentals, and assisted students with technical problem solving.",
+      hi: "Technical classes संचालित कीं, programming exercises में सहयोग दिया, AI और machine learning fundamentals समझाए तथा technical problem solving में सहायता की।",
+    },
+    skills: ["Machine Learning", "Teaching", "Programming"],
   },
   {
     num: "05",
-    title: { en: "B.Tech â€” CSE (Data Science)", de: "B.Tech â€” CSE (Data Science)" },
-    body: {
-      en: "2023–2027. Pursuing Computer Science and Engineering at Rungta College of Engineering & Technology, Bhilai, with a CGPA of 8.1/10 and a specialization in Data Science.",
-      de: "2023–2027. Studium der Computer Science and Engineering am Rungta College of Engineering & Technology, Bhilai, mit 8,1/10 CGPA und Spezialisierung in Data Science.",
+    title: { en: "B.Tech in Computer Science & Engineering", hi: "B.Tech in Computer Science & Engineering" },
+    organization: "Rungta College of Engineering & Technology, Bhilai",
+    duration: "September 2023 – September 2027",
+    summary: {
+      en: "Data Science specialization · CGPA 8.1 / 10.",
+      hi: "Data Science specialization · CGPA 8.1 / 10.",
     },
+    details: {
+      en: "Relevant coursework: Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Machine Learning, Deep Learning, Natural Language Processing and Generative AI. Diploma in Computer Applications, Sinha Institute, Ranchi — 83%.",
+      hi: "Relevant coursework: Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Machine Learning, Deep Learning, Natural Language Processing और Generative AI। Diploma in Computer Applications, Sinha Institute, Ranchi — 83%.",
+    },
+    skills: ["Computer Science", "Data Science", "Machine Learning"],
   },
 ];
 
-/** Tools shown in the About section's toolbox. */
 export const toolbox = [
-  "Python",
-  "SQL",
-  "PyTorch",
-  "TensorFlow",
-  "FastAPI",
-  "Scikit-learn",
-  "Docker",
-  "PostgreSQL",
+  "Python", "SQL", "PyTorch", "Scikit-learn", "LangGraph", "FastAPI",
+  "PostgreSQL", "ChromaDB", "Docker", "Git", "Pandas", "Supabase",
 ];
 
-export const testimonials = [
+export const achievements = [
   {
-    quote: {
-      en: "Winner of National Hackatron 3.0 at BIT Sindri and First Runner-Up at the E-SUMMIT'26 National Hackathon at IIIT Naya Raipur.",
-      de: "Gewinner der National Hackatron 3.0 am BIT Sindri und Erstplatzierter Zweiter beim E-SUMMIT'26 National Hackathon am IIIT Naya Raipur.",
-    },
-    author: "Hackathon Achievements",
-    company: { en: "National Competitions · 2026", de: "Nationale Wettbewerbe · 2026" },
+    num: "01",
+    title: { en: "Winner — First Prize", hi: "Winner — First Prize" },
+    description: { en: "National Hackatron 3.0 · BIT Sindri", hi: "National Hackatron 3.0 · BIT Sindri" },
+    meta: { en: "National Competition · 2026", hi: "National Competition · 2026" },
   },
   {
-    quote: {
-      en: "Co-authored two submitted IEEE journal manuscripts on smartphone PPG and Quantum Machine Learning, alongside two filed AI-powered patent applications.",
-      de: "Mitautor zweier eingereichter IEEE-Manuskripte über Smartphone-PPG und Quantum Machine Learning sowie zweier eingereichter KI-Patentanmeldungen.",
-    },
-    author: "Research & Innovation",
-    company: { en: "Healthcare AI · Agricultural AI", de: "Healthcare AI · Agricultural AI" },
+    num: "02",
+    title: { en: "First Runner-Up", hi: "First Runner-Up" },
+    description: { en: "E-SUMMIT'26 National Hackathon · IIIT Naya Raipur", hi: "E-SUMMIT'26 National Hackathon · IIIT Naya Raipur" },
+    meta: { en: "National Competition · 2026", hi: "National Competition · 2026" },
   },
   {
-    quote: {
-      en: "Ranked 16th among 4,000+ participants in OSCG 2026, placed in the Top 80 of ECWoC and the Top 1,000 of GirlScript Summer of Code 2026.",
-      de: "Rang 16 unter mehr als 4.000 Teilnehmenden bei OSCG 2026, Top 80 bei ECWoC und Top 1.000 bei GirlScript Summer of Code 2026.",
-    },
-    author: "Open-Source Contributions",
-    company: { en: "OSCG · ECWoC · GSSoC", de: "OSCG · ECWoC · GSSoC" },
+    num: "03",
+    title: { en: "Two-Time Institutional Academic Project Award Winner", hi: "Two-Time Institutional Academic Project Award Winner" },
+    description: { en: "Recognized twice for academic project work.", hi: "Academic project work के लिए दो बार सम्मानित।" },
+    meta: { en: "Academic Recognition", hi: "Academic Recognition" },
+  },
+  {
+    num: "04",
+    title: { en: "Open-Source Contributions", hi: "Open-Source Contributions" },
+    description: { en: "OSCG 2026: Rank 16 among 4,000+ · ECWoC 2026: Top 80 among 5,000+ · GSSoC 2026: Top 1,000 among 40,000+.", hi: "OSCG 2026: 4,000+ में Rank 16 · ECWoC 2026: 5,000+ में Top 80 · GSSoC 2026: 40,000+ में Top 1,000." },
+    meta: { en: "Community & Open Source · 2026", hi: "Community & Open Source · 2026" },
+  },
+  {
+    num: "05",
+    title: { en: "Published Patent Applications", hi: "Published Patent Applications" },
+    description: { en: "Two patent applications with published status; full titles and application numbers are listed.", hi: "प्रकाशित स्थिति वाले दो patent applications; उनके पूरे शीर्षक और application numbers सूचीबद्ध हैं।" },
+    meta: { en: "Innovation · India", hi: "Innovation · India" },
+    patents: [
+        { title: "AI-Powered Skin-Adhesive Diagnostic Patch for Real-Time Health Monitoring", applicationNumber: "202521015395" },
+        { title: "AI-Powered Groundnut Disease Analyzer with Real-Time Diagnosis, Environmental Insights and Sustainable Policy Guidance", applicationNumber: "202521015481" },
+    ],
+  },
+  {
+    num: "06",
+    title: { en: "Research Contribution", hi: "Research Contribution" },
+    description: { en: "One co-authored IEEE journal manuscript currently under review.", hi: "एक co-authored IEEE journal manuscript अभी under review है।" },
+    meta: { en: "Secondary research milestone", hi: "Secondary research milestone" },
   },
 ];
 
-export const marqueeWords = [
-  "Artificial Intelligence",
-  "Machine Learning",
-  "Generative AI",
-  "Data Science",
-  "Deep Learning",
-  "Agentic AI",
-  "Computer Vision",
-  "NLP",
-  "Knowledge Graphs",
-  "Multimodal RAG",
-  "Quantum ML",
-  "Data Analytics",
+export const expertiseWords = [
+  "Artificial Intelligence", "Machine Learning", "Generative AI", "Agentic AI",
+  "Multimodal RAG", "Computer Vision", "Data Science", "Deep Learning",
+  "Knowledge Graphs", "Natural Language Processing", "AI Automation", "Predictive Analytics",
 ];
 
-/**
- * Legal details for Impressum & Datenschutzerklärung (src/i18n/legal.tsx).
- * Values in [square brackets] are placeholders and render highlighted on the
- * page until they're filled in. Leave optional fields as "" to hide them.
- */
+export const technologyWords = [
+  "Python", "PyTorch", "FastAPI", "LangGraph", "Scikit-learn", "PostgreSQL",
+  "Docker", "ChromaDB", "Supabase", "OpenCV", "XGBoost", "Groq", "Ollama",
+  "LightRAG", "NetworkX", "Power BI", "Pandas", "GitHub",
+];
+
+export const research = {
+  title: "A Fourier-Expressive Quantum Neural Architecture for Cardiometabolic Estimation from Smartphone Photoplethysmography",
+  journal: "IEEE Transactions on Emerging Topics in Computational Intelligence",
+  role: "Co-author",
+  status: "Under Review",
+  description: "Contributed to the implementation and experimental evaluation of a Fourier-expressive quantum neural architecture for cardiometabolic estimation using smartphone PPG signals.",
+};
+
+export const patents = [
+  {
+    title: "AI-Powered Skin-Adhesive Diagnostic Patch for Real-Time Health Monitoring",
+    applicationNumber: "202521015395",
+    filingDate: "22 February 2025",
+    status: "Published Patent Application",
+    description: "An AI-enabled wearable diagnostic patch concept designed for continuous health monitoring and intelligent analysis of physiological information.",
+  },
+  {
+    title: "AI-Powered Groundnut Disease Analyzer with Real-Time Diagnosis, Environmental Insights and Sustainable Policy Guidance",
+    applicationNumber: "202521015481",
+    filingDate: "22 February 2025",
+    status: "Published Patent Application",
+    description: "An agricultural AI innovation designed to support groundnut disease identification, environmental analysis and sustainable agricultural decision-making.",
+  },
+];
+
 export const legal = {
   name: profile.name,
-  street: "",
-  postalCode: "",
-  city: "Bhilai",
-  country: { en: "India", de: "Indien" },
+  city: { en: "Bhilai, Chhattisgarh", hi: "भिलाई, छत्तीसगढ़" },
+  country: { en: "India", hi: "भारत" },
   email: profile.email,
-  /** optional â€” shown only if set */
-  phone: "",
-  /** optional — USt-IdNr. if you have one (§ 27a UStG) */
-  vatId: "",
-  /** hosting provider the VM is rented from (processor under Art. 28 GDPR) */
-  host: {
-    name: "Tech Tide Portugal Unipessoal LDA (NovaCloud-Hosting)",
-    address: "Rua Daniel Guerreiro Joao 4 4AB, 8125-598 Quarteira, Portugal",
-    url: "https://novacloud-hosting.com",
-    /** where the VM physically runs â€” NovaCloud offers Frankfurt, Nuremberg, Eygelshoven (NL) */
-    location: { en: "Frankfurt am Main, Germany", de: "Frankfurt am Main, Deutschland" },
-  },
-  /** how long the reverse proxy / server keeps access logs */
-  logRetentionDays: "14",
-  updated: { en: "October 2026", de: "Oktober 2026" },
+  host: "Vercel",
+  formProvider: "UseSend",
+  fontsProvider: "Fontshare",
+  updated: { en: "2026", hi: "2026" },
 };

@@ -29,6 +29,7 @@ const DESKTOP_STATES: Record<string, OrbState> = {
   services: { x: -0.78, y: 0.55, scale: 0.26, alpha: 0.8, distort: 0.28, glow: 0.45, hue: 0.85 },
   work: { x: 0, y: -0.15, scale: 1.25, alpha: 0.22, distort: 0.13, glow: 0.4, hue: 0.3 },
   process: { x: -0.6, y: -0.62, scale: 0.28, alpha: 0.9, distort: 0.21, glow: 0.55, hue: 0.7 },
+  certifications: { x: 0.64, y: -0.48, scale: 0.34, alpha: 0.66, distort: 0.19, glow: 0.52, hue: 0.36 },
   contact: { x: 0, y: 0.08, scale: 0.72, alpha: 0.75, distort: 0.25, glow: 1, hue: 0.5 },
 };
 
@@ -38,10 +39,11 @@ const MOBILE_STATES: Record<string, OrbState> = {
   services: { x: -0.6, y: 0.65, scale: 0.22, alpha: 0.5, distort: 0.28, glow: 0.45, hue: 0.85 },
   work: { x: 0, y: 0, scale: 0.9, alpha: 0.18, distort: 0.13, glow: 0.4, hue: 0.3 },
   process: { x: 0.55, y: 0.6, scale: 0.26, alpha: 0.5, distort: 0.21, glow: 0.5, hue: 0.7 },
+  certifications: { x: -0.45, y: 0.58, scale: 0.23, alpha: 0.42, distort: 0.19, glow: 0.48, hue: 0.36 },
   contact: { x: 0, y: 0.35, scale: 0.5, alpha: 0.55, distort: 0.25, glow: 1, hue: 0.5 },
 };
 
-const SECTION_IDS = ["top", "about", "services", "work", "process", "contact"];
+const SECTION_IDS = ["top", "about", "services", "work", "process", "certifications", "contact"];
 
 const c = (hex: string) => new THREE.Color(hex);
 

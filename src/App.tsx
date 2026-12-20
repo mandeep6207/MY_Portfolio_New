@@ -16,6 +16,9 @@ import { Services } from "./sections/Services";
 import { Work } from "./sections/Work";
 import { Process } from "./sections/Process";
 import { Contact } from "./sections/Contact";
+import { Testimonials } from "./sections/Testimonials";
+import { CertificationsPage } from "./pages/CertificationsPage";
+import { CertificationsDossier } from "./components/certifications/CertificationsDossier";
 import { Footer } from "./sections/Footer";
 import { LegalPage } from "./pages/LegalPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -23,6 +26,7 @@ import type { PageId } from "./lib/route";
 
 export default function App({ page }: { page: PageId }) {
   if (page === "home") return <Home />;
+  if (page === "certifications") return <CertificationsPage />;
   if (page === "notFound") return <NotFoundPage />;
   return <LegalPage page={page} />;
 }
@@ -78,6 +82,8 @@ function Home() {
         <Services />
         <Work />
         <Process />
+        <Testimonials />
+        <CertificationsDossier compact />
         <Contact />
       </main>
 

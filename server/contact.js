@@ -48,7 +48,7 @@ function shell(inner) {
         ${inner}
         <tr><td style="padding:20px 32px 30px 32px;border-top:1px solid ${BRAND.line};">
           <p style="margin:0;font-size:12px;line-height:1.6;color:${BRAND.muted};">
-            Mandeep Kumar · AI/ML Engineer · Bhilai, India<br>
+            Mandeep Kumar · AI Engineer · Bhilai, India<br>
             <a href="mailto:${TO}" style="color:${BRAND.muted};">${TO}</a> · <a href="https://mandeepkumar.xyz" style="color:${BRAND.muted};">mandeepkumar.xyz</a>
           </p>
         </td></tr>
@@ -68,8 +68,8 @@ function row(label, valueHtml) {
 function notifyHtml(d) {
   return shell(`
     <tr><td style="padding:8px 32px 0 32px;">
-      <h1 style="margin:8px 0 4px 0;font-size:22px;font-weight:600;color:${BRAND.ink};">Neue Anfrage über mandeepkumar.xyz</h1>
-      <p style="margin:0 0 18px 0;font-size:14px;color:${BRAND.muted};">Du kannst direkt auf diese E-Mail antworten — sie geht an ${esc(d.name)}.</p>
+      <h1 style="margin:8px 0 4px 0;font-size:22px;font-weight:600;color:${BRAND.ink};">New enquiry through mandeepkumar.xyz</h1>
+      <p style="margin:0 0 18px 0;font-size:14px;color:${BRAND.muted};">Reply directly to this email to reach ${esc(d.name)}.</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
         ${row("Name", esc(d.name))}
         ${row("E-Mail", `<a href="mailto:${esc(d.email)}" style="color:${BRAND.accent};text-decoration:none;">${esc(d.email)}</a>`)}
@@ -82,29 +82,28 @@ function notifyHtml(d) {
 }
 
 function confirmHtml(d) {
-  const t =
-    d.locale === "en"
-      ? {
-          hi: `Hi ${esc(d.name)},`,
-          body: "thanks for reaching out — your message arrived safely. I'll get back to you within 1–2 working days.",
-          your: "Your message",
-          sign: "Talk soon,",
-        }
-      : {
-          hi: `Hallo ${esc(d.name)},`,
-          body: "danke für deine Nachricht — sie ist sicher bei mir angekommen. Ich melde mich innerhalb von 1–2 Werktagen bei dir.",
-          your: "Deine Nachricht",
-          sign: "Bis bald,",
-        };
+  const t = d.locale === "en"
+    ? {
+        greeting: `Hi ${esc(d.name)},`,
+        body: "Thanks for reaching out — your message arrived safely. I'll get back to you within 1–2 working days.",
+        message: "Your message",
+        signoff: "Talk soon,",
+      }
+    : {
+        greeting: `नमस्ते ${esc(d.name)},`,
+        body: "संपर्क करने के लिए धन्यवाद — आपका संदेश मुझे मिल गया है। मैं 1–2 कार्यदिवस में जवाब दूँगा।",
+        message: "आपका संदेश",
+        signoff: "जल्द बात होगी,",
+      };
   return shell(`
     <tr><td style="padding:8px 32px 0 32px;">
-      <h1 style="margin:8px 0 12px 0;font-size:22px;font-weight:600;color:${BRAND.ink};">${t.hi}</h1>
+      <h1 style="margin:8px 0 12px 0;font-size:22px;font-weight:600;color:${BRAND.ink};">${t.greeting}</h1>
       <p style="margin:0 0 18px 0;font-size:15px;line-height:1.7;color:${BRAND.ink};">${t.body}</p>
-      <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:${BRAND.muted};">${t.your}</p>
+      <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:${BRAND.muted};">${t.message}</p>
       <div style="margin:0 0 18px 0;padding:16px 18px;background:${BRAND.bg};border:1px solid ${BRAND.line};border-radius:12px;">
         <p style="margin:0;font-size:15px;line-height:1.6;color:${BRAND.muted};">${nl2br(d.message)}</p>
       </div>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:${BRAND.ink};">${t.sign}<br><strong style="font-weight:600;">Mandeep</strong></p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:${BRAND.ink};">${t.signoff}<br><strong style="font-weight:600;">Mandeep</strong></p>
     </td></tr>`);
 }
 
@@ -146,7 +145,7 @@ export async function sendContactEmails(body) {
   const email = String(data.email ?? "").trim();
   const subject = String(data.subject ?? "").trim();
   const message = String(data.message ?? "").trim();
-  const locale = data.locale === "en" ? "en" : "de";
+  const locale = data.locale === "hi" ? "hi" : "en";
 
   if (!name || !EMAIL_RE.test(email) || message.length < 5) {
     return { status: 400, body: { error: "Invalid input" } };
@@ -156,7 +155,7 @@ export async function sendContactEmails(body) {
     sendUseSend(apiKey, {
       to: TO,
       replyTo: email,
-      subject: `Neue Anfrage über mandeepkumar.xyz — ${name}`,
+      subject: `New enquiry through mandeepkumar.xyz — ${name}`,
       html: notifyHtml({ name, email, subject, message }),
     }),
     sendUseSend(apiKey, {
@@ -165,7 +164,7 @@ export async function sendContactEmails(body) {
       subject:
         locale === "en"
           ? "Thanks for reaching out – MANDEEP"
-          : "Danke für deine Nachricht – MANDEEP",
+          : "आपके संदेश के लिए धन्यवाद – MANDEEP",
       html: confirmHtml({ name, message, locale }),
     }),
   ]);

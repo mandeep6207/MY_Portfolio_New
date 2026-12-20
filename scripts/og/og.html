@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Open Graph image (1200×630). Rendered to public/og-image.jpg (DE) and
+  Open Graph image (1200×630). Rendered to public/og-image.jpg (Hindi) and
   public/og-image-en.jpg (EN) by render.mjs — open with ?lang=en to preview.
   Same motif as the printed business card: violet / lime / teal glows on
   near-black, the MK monogram inside the squircle ring.
@@ -180,22 +180,22 @@
 
     <script>
       const copy = {
-        de: {
-          eyebrow: "Bhilai · Indien",
-          l1: "Hello, I'm",
+        hi: {
+          eyebrow: "भिलाई · भारत",
+          l1: "नमस्ते, मैं",
           l2: "Mandeep",
           l3: "Kumar",
-          who: "<b>Mandeep Kumar</b> · AI/ML Engineer",
+          who: "<b>Mandeep Kumar</b> · AI Engineer",
         },
         en: {
           eyebrow: "Bhilai · India",
           l1: "Hello, I'm",
           l2: "Mandeep",
           l3: "Kumar",
-          who: "<b>Mandeep Kumar</b> · AI/ML Engineer",
+          who: "<b>Mandeep Kumar</b> · AI Engineer",
         },
       };
-      const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "de";
+      const lang = new URLSearchParams(location.search).get("lang") === "hi" ? "hi" : "en";
       document.documentElement.lang = lang;
       for (const el of document.querySelectorAll("[data-i18n]")) el.innerHTML = copy[lang][el.dataset.i18n];
     </script>

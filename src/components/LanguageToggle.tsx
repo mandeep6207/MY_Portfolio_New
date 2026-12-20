@@ -5,7 +5,7 @@ import { pathFor } from "../lib/route";
 
 export function LanguageToggle({ className = "" }: { className?: string }) {
   const { locale, setLocale, t, page } = useLang();
-  const options: Locale[] = ["en", "de"];
+  const options: Locale[] = ["en", "hi"];
 
   return (
     <div

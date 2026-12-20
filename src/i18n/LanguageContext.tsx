@@ -17,8 +17,8 @@ type LanguageContextValue = {
   setLocale: (l: Locale) => void;
   toggle: () => void;
   t: Dictionary;
-  /** pick the right side of a {en, de} object */
-  tx: (pair: { en: string; de: string }) => string;
+  /** pick the right side of a localized value */
+  tx: (pair: { en: string; hi: string }) => string;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -26,7 +26,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export const LOCALE_STORAGE_KEY = "portfolio-locale";
 
 /**
- * The language comes from the URL (/ = German, /en = English), so crawlers and
+ * The language comes from the URL (/ = English, /hi = Hindi), so crawlers and
  * shared links always get the same content. Switching swaps the URL in place
  * without a reload and remembers the choice for the next visit.
  */
@@ -64,7 +64,7 @@ export function LanguageProvider({
     }
     setLocaleState(l);
   };
-  const toggle = () => setLocale(locale === "en" ? "de" : "en");
+  const toggle = () => setLocale(locale === "en" ? "hi" : "en");
 
   const value: LanguageContextValue = {
     locale,

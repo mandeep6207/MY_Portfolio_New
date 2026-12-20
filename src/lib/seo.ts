@@ -6,46 +6,52 @@
  * prerendered HTML file) and in the browser when the language is toggled.
  */
 import { translations, type Locale } from "../i18n/translations";
-import { legal, profile, services } from "../i18n/content";
+import { legal, profile } from "../i18n/content";
 import { pathFor, type PageId, type Route } from "./route";
 
 export const SITE_URL = "https://mandeepkumar.xyz";
 const OG_IMAGE: Record<Locale, string> = {
-  de: `${SITE_URL}/og-image.jpg`,
+  hi: `${SITE_URL}/og-image-en.jpg`,
   en: `${SITE_URL}/og-image-en.jpg`,
 };
 const TWITTER = "";
 
-const LEGAL_META: Record<"imprint" | "privacy", Record<Locale, { title: string; description: string }>> = {
+const PAGE_META: Record<"imprint" | "privacy" | "certifications", Record<Locale, { title: string; description: string }>> = {
   imprint: {
-    de: {
-      title: "Impressum | Mandeep Kumar",
-      description:
-        "Impressum von Mandeep Kumar, AI/ML Engineer in Bhilai, Indien.",
+    hi: {
+      title: "कानूनी जानकारी | Mandeep Kumar",
+      description: "Mandeep Kumar के पोर्टफोलियो के लिए संचालक और संपर्क विवरण।",
     },
     en: {
       title: "Imprint | Mandeep Kumar",
-      description:
-        "Legal notice (Impressum) for Mandeep Kumar, AI/ML Engineer in Bhilai, India.",
+      description: "Operator and contact information for Mandeep Kumar's portfolio.",
     },
   },
   privacy: {
-    de: {
-      title: "Datenschutzerklärung | Mandeep Kumar",
-      description:
-        "Datenschutzerklärung für das Portfolio von Mandeep Kumar: Datenverarbeitung beim Websitebesuch und Kontaktformular.",
+    hi: {
+      title: "गोपनीयता नीति | Mandeep Kumar",
+      description: "वेबसाइट होस्टिंग और संपर्क फ़ॉर्म से संबंधित गोपनीयता जानकारी।",
     },
     en: {
       title: "Privacy Policy | Mandeep Kumar",
-      description:
-        "Privacy policy for Mandeep Kumar's portfolio: data processing during visits and use of the contact form.",
+      description: "Privacy information about hosting this site and using its contact form.",
+    },
+  },
+  certifications: {
+    hi: {
+      title: "प्रमाणपत्र | Mandeep Kumar",
+      description: "Mandeep Kumar के AI, data science और programming certifications का संग्रह।",
+    },
+    en: {
+      title: "Certifications | Mandeep Kumar",
+      description: "A curated collection of Mandeep Kumar's AI, data science and programming certifications.",
     },
   },
 };
 
 const OG_ALT: Record<Locale, string> = {
-  de: "Mandeep Kumar — AI/ML Engineer aus Bhilai, Indien",
-  en: "Mandeep Kumar — AI/ML Engineer in Bhilai, India",
+  hi: "Mandeep Kumar — Bhilai, India में AI Engineer",
+  en: "Mandeep Kumar — AI Engineer in Bhilai, India",
 };
 
 export type Head = {
@@ -65,18 +71,17 @@ export type Head = {
 const abs = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 export function headFor({ page, locale }: Route): Head {
-  const other: Locale = locale === "de" ? "en" : "de";
   const meta =
     page === "home"
       ? translations[locale].meta
       : page === "notFound"
         ? translations[locale].notFound.meta
-        : LEGAL_META[page][locale];
+        : PAGE_META[page][locale];
 
   const indexable = page !== "notFound";
   const alternates = indexable
     ? [
-        { hreflang: "de", href: abs(pathFor(page, "de")) },
+        { hreflang: "hi", href: abs(pathFor(page, "hi")) },
         { hreflang: "en", href: abs(pathFor(page, "en")) },
         { hreflang: "x-default", href: abs(pathFor(page, "en")) },
       ]
@@ -91,8 +96,8 @@ export function headFor({ page, locale }: Route): Head {
       ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
       : "noindex, follow",
     alternates,
-    ogLocale: locale === "de" ? "de_DE" : "en_US",
-    ogLocaleAlt: other === "de" ? "de_DE" : "en_US",
+    ogLocale: locale === "hi" ? "hi_IN" : "en_US",
+    ogLocaleAlt: locale === "hi" ? "en_US" : "hi_IN",
     ogType: page === "home" ? "website" : "article",
     jsonLd: jsonLd(page, locale, meta),
   };
@@ -100,14 +105,6 @@ export function headFor({ page, locale }: Route): Head {
 
 function jsonLd(page: PageId, locale: Locale, meta: { title: string; description: string }) {
   const url = abs(pathFor(page, locale));
-  const address = {
-    "@type": "PostalAddress",
-    streetAddress: legal.street,
-    postalCode: legal.postalCode,
-    addressLocality: legal.city,
-    addressRegion: "Chhattisgarh",
-    addressCountry: "IN",
-  };
   const sameAs = profile.socials.map((s) => s.href);
 
   const person = {
@@ -117,10 +114,9 @@ function jsonLd(page: PageId, locale: Locale, meta: { title: string; description
     alternateName: profile.brand,
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/icon-512.png`,
-    jobTitle: "AI/ML Engineer",
+    jobTitle: "AI Engineer",
     email: `mailto:${profile.email}`,
-    worksFor: { "@id": `${SITE_URL}/#business` },
-    address: { "@type": "PostalAddress", addressLocality: legal.city, addressCountry: "IN" },
+    address: { "@type": "PostalAddress", addressLocality: legal.city[locale], addressCountry: "IN" },
     knowsAbout: [
       "Machine Learning",
       "Generative AI",
@@ -131,36 +127,7 @@ function jsonLd(page: PageId, locale: Locale, meta: { title: string; description
       "Quantum Machine Learning",
       "Multimodal RAG",
     ],
-    sameAs,
-  };
-
-  const business = {
-    "@type": "ProfessionalService",
-    "@id": `${SITE_URL}/#business`,
-    name: `${profile.brand} – ${profile.name}`,
-    alternateName: profile.brand,
-    description: translations.de.meta.description,
-    url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/icon-512.png`,
-    image: OG_IMAGE.de,
-    email: profile.email,
-    telephone: profile.phone.replace(/\s+/g, ""),
-    founder: { "@id": `${SITE_URL}/#mandeep` },
-    address,
-    geo: { "@type": "GeoCoordinates", latitude: 21.19, longitude: 81.35 },
-    areaServed: [
-      { "@type": "City", name: "Bhilai" },
-      { "@type": "Country", name: "India" },
-    ],
-    knowsLanguage: ["de", "en"],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: locale === "de" ? "Leistungen" : "Services",
-      itemListElement: services.map((s) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.title[locale], description: s.body[locale] },
-      })),
-    },
+    knowsLanguage: ["en", "hi"],
     sameAs,
   };
 
@@ -170,8 +137,8 @@ function jsonLd(page: PageId, locale: Locale, meta: { title: string; description
     name: profile.brand,
     alternateName: `${profile.brand} – ${profile.name}`,
     url: `${SITE_URL}/`,
-    inLanguage: ["de-DE", "en-US"],
-    publisher: { "@id": `${SITE_URL}/#business` },
+    inLanguage: ["hi-IN", "en-US"],
+    publisher: { "@id": `${SITE_URL}/#mandeep` },
   };
 
   const webpage = {
@@ -180,15 +147,15 @@ function jsonLd(page: PageId, locale: Locale, meta: { title: string; description
     url,
     name: meta.title,
     description: meta.description,
-    inLanguage: locale === "de" ? "de-DE" : "en-US",
+    inLanguage: locale === "hi" ? "hi-IN" : "en-US",
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#business` },
+    about: { "@id": `${SITE_URL}/#mandeep` },
     ...(page === "home"
-      ? { mainEntity: { "@id": `${SITE_URL}/#connor` }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE[locale], width: 1200, height: 630 } }
+      ? { mainEntity: { "@id": `${SITE_URL}/#mandeep` }, primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE[locale], width: 1200, height: 630 } }
       : {}),
   };
 
-  return { "@context": "https://schema.org", "@graph": [webpage, website, business, person] };
+  return { "@context": "https://schema.org", "@graph": [webpage, website, person] };
 }
 
 const esc = (s: string) =>

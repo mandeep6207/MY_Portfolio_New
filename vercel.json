@@ -9,17 +9,23 @@
     { "source": "/en", "destination": "/", "permanent": true },
     { "source": "/en/imprint", "destination": "/imprint", "permanent": true },
     { "source": "/en/privacy", "destination": "/privacy", "permanent": true },
-    { "source": "/impressum", "destination": "/de/impressum", "permanent": true },
-    { "source": "/datenschutz", "destination": "/de/datenschutz", "permanent": true },
-    { "source": "/impressum.html", "destination": "/de/impressum", "permanent": true },
-    { "source": "/datenschutz.html", "destination": "/de/datenschutz", "permanent": true }
+    { "source": "/impressum", "destination": "/hi/imprint", "permanent": true },
+    { "source": "/datenschutz", "destination": "/hi/privacy", "permanent": true },
+    { "source": "/impressum.html", "destination": "/hi/imprint", "permanent": true },
+    { "source": "/datenschutz.html", "destination": "/hi/privacy", "permanent": true },
+    { "source": "/de", "destination": "/hi", "permanent": true },
+    { "source": "/de/impressum", "destination": "/hi/imprint", "permanent": true },
+    { "source": "/de/datenschutz", "destination": "/hi/privacy", "permanent": true },
+    { "source": "/de/certifications", "destination": "/hi/certifications", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/de", "destination": "/de/index.html" },
+    { "source": "/hi", "destination": "/hi/index.html" },
+    { "source": "/certifications", "destination": "/certifications/index.html" },
+    { "source": "/hi/certifications", "destination": "/hi/certifications/index.html" },
     { "source": "/imprint", "destination": "/imprint/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/de/impressum", "destination": "/de/impressum/index.html" },
-    { "source": "/de/datenschutz", "destination": "/de/datenschutz/index.html" }
+    { "source": "/hi/imprint", "destination": "/hi/imprint/index.html" },
+    { "source": "/hi/privacy", "destination": "/hi/privacy/index.html" }
   ],
   "headers": [
     {

@@ -17,11 +17,13 @@ const canonicalHost = process.env.CANONICAL_HOST;
 // Prerendered pages (scripts/prerender.mjs) → their HTML file in dist/.
 const PAGES = {
   "/": "index.html",
-  "/de": "de/index.html",
+  "/hi": "hi/index.html",
+  "/certifications": "certifications/index.html",
+  "/hi/certifications": "hi/certifications/index.html",
   "/imprint": "imprint/index.html",
   "/privacy": "privacy/index.html",
-  "/de/impressum": "de/impressum/index.html",
-  "/de/datenschutz": "de/datenschutz/index.html",
+  "/hi/imprint": "hi/imprint/index.html",
+  "/hi/privacy": "hi/privacy/index.html",
 };
 // Old or alternative spellings → their canonical URL.
 const REDIRECTS = {
@@ -29,10 +31,14 @@ const REDIRECTS = {
   "/index.html": "/",
   "/en/imprint": "/imprint",
   "/en/privacy": "/privacy",
-  "/impressum": "/de/impressum",
-  "/datenschutz": "/de/datenschutz",
-  "/impressum.html": "/de/impressum",
-  "/datenschutz.html": "/de/datenschutz",
+  "/impressum": "/hi/imprint",
+  "/datenschutz": "/hi/privacy",
+  "/impressum.html": "/hi/imprint",
+  "/datenschutz.html": "/hi/privacy",
+  "/de": "/hi",
+  "/de/impressum": "/hi/imprint",
+  "/de/datenschutz": "/hi/privacy",
+  "/de/certifications": "/hi/certifications",
   "/og-image.png": "/og-image.jpg",
 };
 
@@ -64,12 +70,12 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-const NOT_FOUND = { de: "404.html", en: "404.en.html" };
+const NOT_FOUND = { hi: "hi/404.html", en: "404.html" };
 function notFoundPage(req, res) {
   const lang = req.path === "/" || req.path.startsWith("/en") || req.path.startsWith("/imprint") || req.path.startsWith("/privacy")
     ? "en"
-    : req.path.startsWith("/de") || req.path.startsWith("/datenschutz")
-      ? "de"
+    : req.path.startsWith("/hi") || req.path.startsWith("/datenschutz")
+      ? "hi"
       : "en";
   const file = fs.existsSync(path.join(distDir, NOT_FOUND[lang])) ? NOT_FOUND[lang] : "index.html";
   sendPage(res, file, 404);

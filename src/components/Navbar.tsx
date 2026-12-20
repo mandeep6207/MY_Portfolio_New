@@ -7,9 +7,10 @@ import { Magnetic } from "./Magnetic";
 import { Scramble } from "./KineticText";
 import { scrollTo, startScroll, stopScroll } from "../lib/scroll";
 import { EASE } from "../lib/motion";
+import { pathFor } from "../lib/route";
 
 export function Navbar({ ready }: { ready: boolean }) {
-  const { t, tx } = useLang();
+  const { t, tx, locale } = useLang();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -72,7 +73,7 @@ export function Navbar({ ready }: { ready: boolean }) {
               className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight"
             >
               <span aria-hidden="true" className="brand-orb" />
-              {profile.brand}
+              {profile.navbarBrand}
               <span className="text-accent">.</span>
             </a>
 
@@ -94,6 +95,9 @@ export function Navbar({ ready }: { ready: boolean }) {
 
             {/* Right side */}
             <div className="flex items-center gap-3">
+              <a href={pathFor("certifications", locale)} className="hidden text-xs uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink lg:block">
+                {t.nav.certifications}
+              </a>
               <LanguageToggle />
               {/* hidden on mobile (burger menu covers contact). Wrapper handles
                   the hiding because Magnetic forces display:inline-flex inline. */}
@@ -166,6 +170,9 @@ export function Navbar({ ready }: { ready: boolean }) {
                 </motion.li>
               ))}
             </ul>
+              <a href={pathFor("certifications", locale)} className="mt-5 w-fit font-display text-3xl font-semibold uppercase">
+                {t.nav.certifications}
+              </a>
             <div className="mt-12 flex flex-col gap-1 text-sm text-muted">
               <a href={`mailto:${profile.email}`} className="link-underline w-fit">
                 {profile.email}

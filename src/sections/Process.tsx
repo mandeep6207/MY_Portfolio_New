@@ -10,6 +10,7 @@ export function Process() {
   const listRef = useRef<HTMLDivElement>(null);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 0.6", "end 0.6"] });
   const line = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
@@ -99,7 +100,33 @@ export function Process() {
                   >
                     {tx(step.title)}
                   </h3>
-                  <p className="mt-4 max-w-lg text-balance text-muted md:text-lg">{tx(step.body)}</p>
+                  <p className="mt-4 max-w-lg text-balance text-muted md:text-lg">{tx(step.summary)}</p>
+                  <p className="mt-2 text-sm text-muted">{step.organization} · {step.duration}</p>
+                  <button
+                    type="button"
+                    className="link-underline mt-4 text-sm text-ink"
+                    aria-expanded={expanded === step.num}
+                    onClick={() => setExpanded(expanded === step.num ? null : step.num)}
+                  >
+                    {expanded === step.num ? t.process.close : t.process.details}
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {expanded === step.num && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">{tx(step.details)}</p>
+                        <ul className="mt-4 flex max-w-lg flex-wrap gap-2">
+                          {step.skills.map((skill) => (
+                            <li key={skill} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">{skill}</li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </Reveal>
               </div>
             );

@@ -22,6 +22,7 @@ export function SectionHUD({ ready }: { ready: boolean }) {
     { id: "services", label: t.nav.services },
     { id: "work", label: t.nav.work },
     { id: "process", label: t.process.heading },
+    { id: "certifications", label: t.nav.certifications },
     { id: "contact", label: t.nav.contact },
   ];
 
@@ -32,7 +33,7 @@ export function SectionHUD({ ready }: { ready: boolean }) {
       },
       { rootMargin: "-50% 0px -50% 0px" }
     );
-    ["top", "about", "services", "work", "process", "contact"].forEach((id) => {
+    ["top", "about", "services", "work", "process", "certifications", "contact"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });

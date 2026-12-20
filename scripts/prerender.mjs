@@ -22,7 +22,7 @@ const template = await fs.readFile(path.join(dist, "index.html"), "utf8");
 function page(route) {
   const { html, head, lang } = render(route);
   let out = template
-    .replace('<html lang="de">', `<html lang="${lang}">`)
+    .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace("<!--app-head-->", head)
     .replace("<!--app-html-->", html);
   // The no-JS fallback only matters on the home page (its preloader needs JS);
@@ -43,17 +43,18 @@ for (const route of ROUTES) {
   await fs.writeFile(file, page(route));
   console.log("prerendered", path.relative(root, file));
 }
-for (const locale of ["de", "en"]) {
-  const file = path.join(dist, locale === "de" ? "404.html" : "404.en.html");
-  await fs.writeFile(file, page({ page: "notFound", locale }));
-  console.log("prerendered", path.relative(root, file));
-}
+const english404 = page({ page: "notFound", locale: "en" });
+await fs.writeFile(path.join(dist, "404.html"), english404);
+const hindi404 = path.join(dist, "hi", "404.html");
+await fs.mkdir(path.dirname(hindi404), { recursive: true });
+await fs.writeFile(hindi404, page({ page: "notFound", locale: "hi" }));
+console.log("prerendered dist/404.html and dist/hi/404.html");
 
 // sitemap.xml with hreflang alternates for every page pair.
 const today = new Date().toISOString().slice(0, 10);
-const PRIORITY = { home: "1.0", imprint: "0.3", privacy: "0.3" };
+const PRIORITY = { home: "1.0", certifications: "0.8", imprint: "0.3", privacy: "0.3" };
 const urls = ROUTES.map((r) => {
-  const alts = ["de", "en"]
+  const alts = ["hi", "en"]
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathFor(r.page, l)}" />`)
     .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathFor(r.page, "en")}" />`)
     .join("\n");

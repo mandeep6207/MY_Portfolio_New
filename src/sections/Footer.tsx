@@ -81,6 +81,11 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a href={pathFor("certifications", locale)} className="link-underline text-muted transition-colors hover:text-ink">
+                  {t.nav.certifications}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -100,6 +105,14 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(t.footer.resume)}`}
+                  className="link-underline text-muted transition-colors hover:text-ink"
+                >
+                  {t.footer.resume}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -116,6 +129,9 @@ export function Footer() {
           </span>
           <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span>{t.footer.built}</span>
+            <a href="https://github.com/NITHINKR06" target="_blank" rel="noreferrer" className="link-underline transition-colors hover:text-ink">
+              Original design &amp; code by Nithin K R — https://github.com/NITHINKR06
+            </a>
             <a href={legalHref("imprint", locale)} data-cursor className="link-underline transition-colors hover:text-ink">
               {t.footer.imprint}
             </a>

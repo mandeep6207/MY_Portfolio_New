@@ -1,53 +1,148 @@
 {
   "profile": {
     "name": "Mandeep Kumar",
-    "role": "AI/ML Engineer",
+    "role": "AI Engineer",
     "email": "mk6207114453@gmail.com",
     "website": "https://mandeepkumar.xyz",
-    "location": "Bhilai, India",
+    "location": "Bhilai, Chhattisgarh, India",
     "timezone": "Asia/Kolkata",
     "github": "https://github.com/mandeep6207",
-    "linkedin": "https://linkedin.com/in/mandeep-kumar07"
+    "linkedin": "https://linkedin.com/in/mandeep-kumar07",
+    "graduation": "2027"
   },
-  "technicalSkills": ["Python", "SQL", "PyTorch", "TensorFlow", "FastAPI", "Scikit-learn", "Docker", "PostgreSQL", "Machine Learning", "Generative AI", "Data Science", "Computer Vision", "Natural Language Processing", "Agentic AI"],
-  "projects": [
-    {"name":"SciGraph","category":"Multimodal RAG & Knowledge Graphs","github":"https://github.com/mandeep6207/SciGraph-Multimodal-RAG-Knowledge-Graph"},
-    {"name":"SwasthAI","category":"Healthcare & Voice AI","github":"https://github.com/mandeep6207/SwasthAI-Multilingual-AI-Healthcare-Assistant-using-RAG"},
-    {"name":"RoadGuardian AI","category":"Computer Vision & Infrastructure","github":"https://github.com/mandeep6207/Autonomous-Pothole-Detection-And-National-Road-Intelligence-Platform"},
-    {"name":"SAHAYAKNET","category":"Disaster & Emergency Intelligence","github":"https://github.com/mandeep6207/SAHAYAKNET-Unified-Disaster-Intelligence-Emergency-Response-Ecosystem"},
-    {"name":"NagarikAI","category":"Multimodal AI & Governance","github":"https://github.com/mandeep6207/NagarikAI-Multimodal-Governance-Intelligence-Engine-Prototype-for-Smart-Public-Service-Delivery"},
-    {"name":"TruthLens AI","category":"NLP & Text Classification","github":"https://github.com/mandeep6207/TruthLens-AI-Fake-Review-Manipulative-Content-Detection-System"},
-    {"name":"LexCounsel AI","category":"Generative AI & Legal Technology","github":"https://github.com/mandeep6207/Lexcounsel-AI-Legal-Intelligence"},
-    {"name":"Air Quality Analytics","category":"Data Science & Forecasting","github":"https://github.com/mandeep6207/Air-Quality-Forecasting-And-Pollution-Analytics"},
-    {"name":"Smart Supply Chain","category":"Predictive Analytics & Logistics","github":"https://github.com/mandeep6207/GS_Smart_Supply_Chains_PS-3"},
-    {"name":"TypingDNA Analytics","category":"Behavioral Machine Learning","github":"https://github.com/mandeep6207/Typingdna-Analytics"},
-    {"name":"Smart Time Series","category":"Machine Learning & Forecasting","github":"https://github.com/mandeep6207/Smart-TimeSeries-Simulator"},
-    {"name":"Music Mood AI","category":"Audio Analytics & Classification","github":"https://github.com/mandeep6207/Music-Mood-Classification-From-Audio-Features"}
+  "technicalSkills": {
+    "generativeAndAgenticAI": ["LLMs", "RAG", "LangGraph", "AI Agents", "Embeddings", "ChromaDB", "Knowledge Graphs", "Multimodal AI"],
+    "machineLearning": ["Python", "Scikit-learn", "XGBoost", "LightGBM", "CatBoost", "Feature Engineering", "Model Evaluation", "Cross-validation"],
+    "deepLearningAndVision": ["PyTorch", "TensorFlow", "Keras", "OpenCV", "YOLOv8", "CNN", "Autoencoders", "Signal Processing"],
+    "dataAndAIEngineering": ["FastAPI", "SQL", "Pandas", "PostgreSQL", "Supabase", "Docker", "Git", "Power BI"]
+  },
+  "featuredProjects": [
+    {
+      "name": "SciGraph",
+      "category": "Agentic AI & Multimodal RAG",
+      "description": "Scientific research retrieval combining vector search and LightRAG knowledge graphs.",
+      "stack": ["Python", "FastAPI", "LightRAG", "NetworkX", "Ollama"],
+      "github": "https://github.com/mandeep6207/SciGraph-Multimodal-RAG-Knowledge-Graph"
+    },
+    {
+      "name": "SwasthAI",
+      "category": "Healthcare AI & Voice Intelligence",
+      "description": "Multilingual healthcare access prototype combining Gemini, document retrieval, urgency triage, facility discovery and Twilio voice workflows.",
+      "stack": ["Gemini API", "ChromaDB", "FastAPI", "Twilio", "Next.js"],
+      "github": "https://github.com/mandeep6207/SwasthAI-Multilingual-AI-Healthcare-Assistant-using-RAG"
+    },
+    {
+      "name": "RoadGuardian AI",
+      "category": "Computer Vision & Smart Infrastructure",
+      "description": "Road monitoring prototype with YOLOv8 damage-detection concepts, geospatial reporting and repair workflows; presented at E-Summit 2026.",
+      "stack": ["YOLOv8", "PyTorch", "OpenCV", "FastAPI", "Leaflet"],
+      "github": "https://github.com/mandeep6207/Autonomous-Pothole-Detection-And-National-Road-Intelligence-Platform"
+    },
+    {
+      "name": "SAHAYAKNET",
+      "category": "Multimodal Disaster Intelligence",
+      "description": "Disaster coordination prototype for citizen requests, volunteer operations, multi-channel intake and AI-assisted response prioritization.",
+      "stack": ["Next.js", "FastAPI", "Python", "TypeScript", "YOLOv8"],
+      "github": "https://github.com/mandeep6207/SAHAYAKNET-Unified-Disaster-Intelligence-Emergency-Response-Ecosystem"
+    },
+    {
+      "name": "TruthLens AI",
+      "category": "NLP & Machine Learning",
+      "description": "Review authenticity pipeline using text normalization, behavioral features, TF-IDF and classifier comparison.",
+      "stack": ["Python", "NLP", "TF-IDF", "Logistic Regression", "Random Forest"],
+      "github": "https://github.com/mandeep6207/TruthLens-AI-Fake-Review-Manipulative-Content-Detection-System"
+    },
+    {
+      "name": "Air Quality Analytics",
+      "category": "Predictive Analytics & Data Science",
+      "description": "Data science project exploring pollution patterns, AQI prediction and pollution severity classification.",
+      "stack": ["Python", "Pandas", "Scikit-learn", "Random Forest", "Forecasting"],
+      "github": "https://github.com/mandeep6207/Air-Quality-Forecasting-And-Pollution-Analytics"
+    }
   ],
-  "internship": {
-    "organization": "IIIT Naya Raipur",
-    "role": "R&D Intern",
-    "period": "Jun-Aug 2026",
-    "focus": ["Smartphone PPG processing", "Non-invasive biomarker estimation", "Quantum Machine Learning"]
-  },
-  "gdgLeadership": [
-    {"role":"Lead Organizer","period":"2026-2027","location":"RCET"},
-    {"role":"Technical Lead","period":"2025-2026","impact":"Led AI/ML and Data Science workshops reaching 800+ student developers"}
+  "experience": [
+    {
+      "role": "Research and Development Intern",
+      "organization": "International Institute of Information Technology, Naya Raipur",
+      "period": "09 June 2026 – 11 August 2026",
+      "mentor": "Dr. Anurag Singh, Associate Professor",
+      "program": "Outreach Internship Program",
+      "work": [
+        "Implemented smartphone PPG signal preprocessing, filtering, detrending and feature extraction.",
+        "Developed regression pipelines with CatBoost, LightGBM, Extra Trees and Ridge ensembles for non-invasive blood pressure and glucose estimation.",
+        "Evaluated generalization with subject-disjoint Leave-One-Subject-Out validation.",
+        "Reviewed AAMI, BHS, Clarke Error Grid and MARD evaluation frameworks.",
+        "Contributed to experimentation, diagnostics and research documentation; Quantum Machine Learning was a secondary experimental area."
+      ]
+    },
+    {
+      "role": "Lead Organizer",
+      "organization": "Google Developer Groups on Campus, RCET",
+      "period": "2026–2027",
+      "details": "Campus community leadership, developer initiatives, hackathons, workshops and participant mentoring. This is not employment at Google."
+    },
+    {
+      "role": "Technical Lead",
+      "organization": "Google Developer Groups on Campus, RCET",
+      "period": "2025–2026",
+      "details": "Led AI/ML and Data Science workshops reaching more than 800 student developers; mentored project work and supported code reviews."
+    },
+    {
+      "role": "Student Mentor",
+      "organization": "IIIT Naya Raipur",
+      "period": "July 2026 – August 2026",
+      "details": "Conducted technical classes, supported programming exercises and guided students through practical machine learning."
+    }
   ],
   "education": [
-    {"degree":"B.Tech CSE (Data Science)","institution":"Rungta College of Engineering & Technology, Bhilai","period":"2023-2027","cgpa":"8.1/10"},
-    {"degree":"Diploma in Computer Applications","institution":"Sinha Institute, Ranchi","grade":"83%"},
-    {"degree":"Class XII","institution":"Tata DAV Public School","grade":"75.6%"},
-    {"degree":"Class X","institution":"Padmawati Jain Saraswati Shishu Mandir","grade":"86.6%"}
+    {
+      "degree": "B.Tech in Computer Science & Engineering, Data Science specialization",
+      "institution": "Rungta College of Engineering & Technology, Bhilai",
+      "period": "September 2023 – September 2027",
+      "cgpa": "8.1/10",
+      "relevantCoursework": ["Data Structures and Algorithms", "Object-Oriented Programming", "Database Management Systems", "Operating Systems", "Computer Networks", "Machine Learning", "Deep Learning", "Natural Language Processing", "Generative AI"]
+    },
+    {
+      "degree": "Diploma in Computer Applications",
+      "institution": "Sinha Institute, Ranchi",
+      "grade": "83%"
+    }
   ],
   "researchManuscripts": [
-    {"title":"A Fourier-Expressive Quantum Neural Architecture for Cardiometabolic Estimation from Smartphone Photoplethysmography","journal":"IEEE Transactions on Emerging Topics in Computational Intelligence","role":"Co-author","status":"Submitted","areas":["Quantum Machine Learning","smartphone PPG"]},
-    {"title":"Non-Invasive Dual-Biomarker Regression Using Single-Channel Smartphone PPG","journal":"IEEE Transactions on Artificial Intelligence","role":"Co-author","status":"Submitted","areas":["Blood pressure estimation","glucose estimation","CatBoost","LightGBM","Extra Trees","Ridge ensembles","LOSO validation"]}
+    {
+      "title": "A Fourier-Expressive Quantum Neural Architecture for Cardiometabolic Estimation from Smartphone Photoplethysmography",
+      "journal": "IEEE Transactions on Emerging Topics in Computational Intelligence",
+      "role": "Co-author",
+      "status": "Under Review",
+      "areas": ["Quantum Machine Learning", "smartphone PPG"]
+    }
   ],
   "patentApplications": [
-    {"title":"AI-Powered Skin-Adhesive Diagnostic Patch for Real-Time Health Monitoring","applicationNumber":"202521015395","filingDate":"2025-02-22","status":"Filed"},
-    {"title":"AI-Powered Groundnut Disease Analyzer with Real-Time Diagnosis, Environmental Insights and Sustainable Policy Guidance","applicationNumber":"202521015481","filingDate":"2025-02-22","status":"Filed"}
+    {
+      "title": "AI-Powered Skin-Adhesive Diagnostic Patch for Real-Time Health Monitoring",
+      "applicationNumber": "202521015395",
+      "filingDate": "2025-02-22",
+      "status": "Published Patent Application"
+    },
+    {
+      "title": "AI-Powered Groundnut Disease Analyzer with Real-Time Diagnosis, Environmental Insights and Sustainable Policy Guidance",
+      "applicationNumber": "202521015481",
+      "filingDate": "2025-02-22",
+      "status": "Published Patent Application"
+    }
   ],
-  "achievements": ["Two-time Institutional Academic Project Award Winner","Google Solution Challenge 2025 Participant","Winner of National Hackatron 3.0","First Runner-Up at E-SUMMIT'26 National Hackathon"],
-  "certifications": ["Google Data Analytics","IBM Data Science","Generative AI Fundamentals - Google","Python for Data Science, AI & Development - Coursera"]
+  "achievements": [
+    "Winner — First Prize, National Hackatron 3.0, BIT Sindri (2026)",
+    "First Runner-Up, E-SUMMIT'26 National Hackathon, IIIT Naya Raipur",
+    "Two-time Institutional Academic Project Award Winner",
+    "OSCG 2026: Rank 16 among 4,000+",
+    "ECWoC 2026: Top 80 among 5,000+",
+    "GSSoC 2026: Top 1,000 among 40,000+"
+  ],
+  "certifications": [
+    { "name": "Google Data Analytics", "issuer": "Google", "category": "Analytics", "credentialUrl": null, "asset": null },
+    { "name": "IBM Data Science", "issuer": "IBM", "category": "Data Science", "credentialUrl": null, "asset": null },
+    { "name": "Generative AI Fundamentals", "issuer": "Google", "category": "Generative AI", "credentialUrl": null, "asset": null },
+    { "name": "Python for Data Science, AI & Development", "issuer": "Coursera", "category": "Programming", "credentialUrl": null, "asset": null }
+  ]
 }

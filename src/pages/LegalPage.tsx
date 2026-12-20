@@ -37,7 +37,7 @@ export function LegalPage({ page }: { page: LegalPageId }) {
             className="group flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight"
           >
             <span aria-hidden="true" className="brand-orb" />
-            {profile.brand}
+            {profile.navbarBrand}
             <span className="text-accent">.</span>
           </a>
           <LanguageToggle />
