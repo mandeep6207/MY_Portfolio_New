@@ -55,7 +55,7 @@ const PRIORITY = { home: "1.0", imprint: "0.3", privacy: "0.3" };
 const urls = ROUTES.map((r) => {
   const alts = ["de", "en"]
     .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${pathFor(r.page, l)}" />`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathFor(r.page, "de")}" />`)
+    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${pathFor(r.page, "en")}" />`)
     .join("\n");
   return `  <url>
     <loc>${SITE_URL}${pathFor(r.page, r.locale)}</loc>

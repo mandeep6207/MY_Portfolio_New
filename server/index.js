@@ -17,20 +17,22 @@ const canonicalHost = process.env.CANONICAL_HOST;
 // Prerendered pages (scripts/prerender.mjs) → their HTML file in dist/.
 const PAGES = {
   "/": "index.html",
-  "/en": "en/index.html",
-  "/impressum": "impressum/index.html",
-  "/datenschutz": "datenschutz/index.html",
-  "/en/imprint": "en/imprint/index.html",
-  "/en/privacy": "en/privacy/index.html",
+  "/de": "de/index.html",
+  "/imprint": "imprint/index.html",
+  "/privacy": "privacy/index.html",
+  "/de/impressum": "de/impressum/index.html",
+  "/de/datenschutz": "de/datenschutz/index.html",
 };
 // Old or alternative spellings → their canonical URL.
 const REDIRECTS = {
-  "/de": "/",
+  "/en": "/",
   "/index.html": "/",
-  "/imprint": "/en/imprint",
-  "/privacy": "/en/privacy",
-  "/impressum.html": "/impressum",
-  "/datenschutz.html": "/datenschutz",
+  "/en/imprint": "/imprint",
+  "/en/privacy": "/privacy",
+  "/impressum": "/de/impressum",
+  "/datenschutz": "/de/datenschutz",
+  "/impressum.html": "/de/impressum",
+  "/datenschutz.html": "/de/datenschutz",
   "/og-image.png": "/og-image.jpg",
 };
 
@@ -64,7 +66,11 @@ app.post("/api/contact", async (req, res) => {
 
 const NOT_FOUND = { de: "404.html", en: "404.en.html" };
 function notFoundPage(req, res) {
-  const lang = req.path === "/en" || req.path.startsWith("/en/") ? "en" : "de";
+  const lang = req.path === "/" || req.path.startsWith("/en") || req.path.startsWith("/imprint") || req.path.startsWith("/privacy")
+    ? "en"
+    : req.path.startsWith("/de") || req.path.startsWith("/datenschutz")
+      ? "de"
+      : "en";
   const file = fs.existsSync(path.join(distDir, NOT_FOUND[lang])) ? NOT_FOUND[lang] : "index.html";
   sendPage(res, file, 404);
 }
